@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Year 6 English Literature Study Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .view-section {
+            transition: all 0.3s ease;
+        }
+        /* Preserving interactive flash card utility styles from your original framework */
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 240px;
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        .flip-card-front {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #1e3a8a;
+            color: #0f172a;
+        }
+        .flip-card-back {
+            background-color: #1e3a8a;
+            color: #f8fafc;
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <nav class="bg-blue-900 text-white shadow-md sticky top-0 z-50 border-b-4 border-blue-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0 font-bold text-lg tracking-tight flex items-center gap-2">
+                    📖 Y6 English Literature Vault
+                </div>
+                <div class="hidden md:flex space-x-2">
+                    <button data-target="view-quotes" class="nav-btn bg-blue-800 px-3 py-2 rounded-md text-xs font-bold transition-colors">Quotes Bank</button>
+                    <button data-target="view-writing" class="nav-btn text-blue-200 hover:bg-blue-800 px-3 py-2 rounded-md text-xs font-bold transition-colors">PEE Essay Coach</button>
+                    <button data-target="view-quiz" class="nav-btn text-blue-200 hover:bg-blue-800 px-3 py-2 rounded-md text-xs font-bold transition-colors">Literature Quiz</button>
+                </div>
+            </div>
+        </div>
+        <div class="md:hidden flex overflow-x-auto pb-2 px-2 gap-2 border-t border-blue-800 pt-1.5">
+            <button data-target="view-quotes" class="nav-btn bg-blue-800 text-white px-3 py-1.5 rounded text-xs font-bold whitespace-nowrap">Quotes Bank</button>
+            <button data-target="view-writing" class="nav-btn text-blue-200 bg-blue-900/40 px-3 py-1.5 rounded text-xs font-bold whitespace-nowrap">Essay Coach</button>
+            <button data-target="view-quiz" class="nav-btn text-blue-200 bg-blue-900/40 px-3 py-1.5 rounded text-xs font-bold whitespace-nowrap">Lit Quiz</button>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
+
+        <section id="view-quotes" class="view-section block">
+            <div class="bg-gradient-to-r from-blue-900 to-indigo-900 text-white rounded-2xl shadow-lg p-6 md:p-8 mb-8">
+                <span class="text-xs font-bold tracking-widest text-blue-300 uppercase font-mono">Power & Dominance Engine</span>
+                <h1 class="text-3xl font-black mt-1">Shakespearean Power Analysis Vault</h1>
+                <p class="text-blue-100 text-sm mt-2 max-w-3xl">
+                    Click any revision card below to instantly flip it and reveal the full analysis breakdown for legal, psychological, and physical control.
+                </p>
+                
+                <div class="mt-6 flex flex-wrap gap-2">
+                    <button id="lit-btn-all" class="px-4 py-2 bg-white text-blue-900 rounded-lg text-xs font-bold shadow-sm">📚 Show All Verified Quotes</button>
+                    <button id="lit-btn-msnd" class="px-4 py-2 bg-blue-800 text-blue-100 hover:bg-blue-700 rounded-lg text-xs font-bold">🧚 A Midsummer Night's Dream (5 Power Focused)</button>
+                    <button id="lit-btn-peaceful" class="px-4 py-2 bg-blue-800 text-blue-100 hover:bg-blue-700 rounded-lg text-xs font-bold">🪖 Private Peaceful</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="quotes-render-engine">
+            </div>
+        </section>
+
+        <section id="view-writing" class="view-section hidden">
+            <div class="mb-6 border-b border-slate-200 pb-3">
+                <h2 class="text-2xl font-black text-slate-900">✍️ WHAT-HOW-WHY Structural Essay Builder</h2>
+                <p class="text-slate-600 text-sm mt-1">Learn how to embed complex power clauses and link directly to Shakespeare's authorial target goals.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="text-xs font-mono font-bold text-blue-900 uppercase tracking-wider mb-3">Model Power Essay Paragraph</h3>
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-200 font-serif leading-loose text-base space-y-4 text-slate-800">
+                            <p>
+                                <span class="bg-blue-100 px-1.5 py-0.5 rounded text-xs font-bold text-blue-900 block w-fit mb-1 font-sans font-mono uppercase">WHAT (Intention & Embedded Clause)</span>
+                                Shakespeare portrays patriarchal power as an absolute, crushing force; Egeus demands complete dominance over his daughter's life choices by treating her as an object.
+                            </p>
+                            <p>
+                                <span class="bg-emerald-100 px-1.5 py-0.5 rounded text-xs font-bold text-emerald-900 block w-fit mb-1 font-sans font-mono uppercase">HOW (Embedded Quotation Analysis)</span>
+                                When demanding political intervention from the Duke, Egeus argues that <span class="italic font-bold">"as she is mine, I may dispose of her"</span>. The simple, harsh monosyllabic assertion ‘she is mine’ shows that he values legal ownership over family love. Furthermore, the brutal verb phrase ‘dispose of her’ treats a child like broken property that can be thrown away.
+                            </p>
+                            <p>
+                                <span class="bg-rose-100 px-1.5 py-0.5 rounded text-xs font-bold text-rose-900 block w-fit mb-1 font-sans font-mono uppercase">WHY (Author Intent & Context)</span>
+                                This implies that Athenian power structures left vulnerable women completely without rights or protection. Shakespeare could be deliberately exposing how legalised parental controls make elite citizens behave with absolute cruelty toward those beneath them.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm h-fit space-y-4">
+                    <h4 class="font-bold text-xs uppercase tracking-wider text-slate-500">Power Intention Verbs</h4>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="bg-slate-100 text-slate-800 text-xs px-2 py-1 rounded font-mono font-bold">exposes</span>
+                        <span class="bg-slate-100 text-slate-800 text-xs px-2 py-1 rounded font-mono font-bold">criticises</span>
+                        <span class="bg-slate-100 text-slate-800 text-xs px-2 py-1 rounded font-mono font-bold">manipulates</span>
+                        <span class="bg-slate-100 text-slate-800 text-xs px-2 py-1 rounded font-mono font-bold">dominates</span>
+                        <span class="bg-slate-100 text-slate-800 text-xs px-2 py-1 rounded font-mono font-bold">establishes</span>
+                    </div>
+                    <h4 class="font-bold text-xs uppercase tracking-wider text-slate-500 pt-2">Analytical Transitions</h4>
+                    <ul class="text-xs space-y-2 text-slate-600 font-medium">
+                        <li>• "This blunt imperative statement reveals..."</li>
+                        <li>• "...serves to enforce his absolute..."</li>
+                        <li>• "...highlights a tyrannical control over..."</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-quiz" class="view-section hidden">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+                <div class="border-b border-slate-200 pb-4 mb-6">
+                    <h2 class="text-2xl font-black text-slate-900">⏱ nighttime core retrieval evaluation</h2>
+                    <p class="text-slate-600 text-sm mt-1">Test your recall of Shakespeare's most intense phrases of authority and command.</p>
+                </div>
+
+                <div id="quiz-setup-panel" class="text-center py-8 space-y-4 max-w-sm mx-auto">
+                    <span class="text-4xl block">⚡</span>
+                    <h3 class="font-bold text-slate-900">Ready to verify your knowledge boundaries?</h3>
+                    <button id="btn-start-quiz" class="w-full px-6 py-3 bg-blue-900 hover:bg-blue-800 text-white rounded-xl font-bold text-sm shadow transition-colors">
+                        Begin Evaluation
+                    </button>
+                </div>
+
+                <div id="quiz-active-panel" class="hidden max-w-2xl mx-auto space-y-4">
+                    <div id="quiz-question-text" class="text-base md:text-lg font-bold font-serif text-slate-900 mb-4"></div>
+                    <div id="quiz-options-box" class="space-y-2"></div>
+                    <div id="quiz-feedback-box" class="hidden p-4 rounded-xl text-xs leading-relaxed border"></div>
+                    <div class="flex justify-end pt-4">
+                        <button id="btn-next-question" class="hidden px-5 py-2.5 bg-slate-900 text-white rounded-lg font-bold text-xs">Next →</button>
+                    </div>
+                </div>
+
+                <div id="quiz-results-panel" class="hidden text-center max-w-sm mx-auto py-6 space-y-4">
+                    <h3 class="text-xl font-black text-slate-900">Review Complete!</h3>
+                    <div class="text-3xl font-mono font-black text-blue-900" id="final-score-frame">0 / 0</div>
+                    <button id="btn-reset-quiz" class="px-4 py-2 bg-slate-200 text-xs font-bold rounded">Restart</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-xs border-t border-slate-800 mt-12">
+        <p>Year 6 English Literature Study Portal • Integrated Power Analysis Framework</p>
+    </footer>
+
+    <script>
+        const state = {
+            activeView: 'view-quotes',
+            litFilter: 'all'
+        };
+
+        // Updated data array featuring ONLY the 5 curated high-impact explicit power quotes for MSND
+        const literatureQuotes = [
+            {
+                text: "A Midsummer Night's Dream",
+                tag: "msnd",
+                quote: "As she is mine, I may dispose of her",
+                speaker: "Egeus (Act 1, Scene 1)",
+                theme: "Patriarchy and Absolute Control",
+                analysis: "Egeus claims absolute ownership through the legalistic words 'she is mine'. The blunt, cruel phrase 'dispose of her' treats a daughter like replaceable property, exposing how tyrannical structures stripped young women of all freedom."
+            },
+            {
+                text: "A Midsummer Night's Dream",
+                tag: "msnd",
+                quote: "Till I torment thee for this injury.",
+                speaker: "Oberon (Act 2, Scene 2)",
+                theme: "Supernatural Power and Revenge",
+                analysis: "This shows supernatural authority used as a weapon. The aggressive verb 'torment' proves that Oberon rules through fear, showing that the power dynamics in the enchanted forest are just as volatile and unforgiving as Athens."
+            },
+            {
+                text: "A Midsummer Night's Dream",
+                tag: "msnd",
+                quote: "Will make or man or woman madly dote",
+                speaker: "Oberon (Act 2, Scene 2)",
+                theme: "Forced Mind Control and Domination",
+                analysis: "The modal phrase 'will make' carries absolute certainty. Oberon uses his magical tools to steal his victims' rational free will, demonstrating the ultimate form of psychological dominance."
+            },
+            {
+                text: "A Midsummer Night's Dream",
+                tag: "msnd",
+                quote: "I love thee not, therefore pursue me not",
+                speaker: "Demetrius (Act 2, Scene 1)",
+                theme: "Rejection and Social Authority",
+                analysis: "Demetrius asserts high-status male dominance using a flat, command imperative ('pursue me not'). He completely dictates the boundaries of their interaction, rendering Helena's feelings completely powerless."
+            },
+            {
+                text: "A Midsummer Night's Dream",
+                tag: "msnd",
+                quote: "spurn me, strike me, / Neglect me, lose me",
+                speaker: "Helena (Act 2, Scene 1)",
+                theme: "Physical Degradation and Submission",
+                analysis: "This list of violent, physical actions ('spurn', 'strike') exposes how destructive unequal power can be. Demetrius holds so much dominance that Helena is driven to forfeit her own safety and human dignity."
+            },
+            {
+                text: "Private Peaceful",
+                tag: "peaceful",
+                quote: "The Colonel, a cruel and entitled landowner; as a representation of class oppression, exploiting his power over the Peaceful family without remorse.",
+                speaker: "The Colonel Overview",
+                theme: "Cruelty and Power",
+                analysis: "Morpurgo establishes the Colonel to criticise the unfair class system of early 20th-century England, mirroring the same absolute control that elite figures wield over others."
+            },
+            {
+                text: "Private Peaceful",
+                tag: "peaceful",
+                quote: "Sergeant Hanley, a ruthless and unfeeling leader, as a symbol of military brutality, using fear and punishment to assert control.",
+                speaker: "Sergeant Hanley Overview",
+                theme: "The Injustice of War",
+                analysis: "Morpurgo presents Sergeant Hanley to expose the brutal nature of military discipline, showing how unyielding power structures break young individuals."
+            }
+        ];
+
+        // Updated quiz options and answer logic to perfectly match our modified data sets
+        const quizPool = [
+            { q: "Which character claims absolute control over his child by stating: 'As she is mine, I may dispose of her'?", o: ["Theseus", "Oberon", "Egeus", "Lysander"], a: 2, e: "Egeus uses this cold, legalistic phrase in Act 1, Scene 1 to demand compliance from Hermia." },
+            { q: "What aggressive verb does Oberon use to promise physical/supernatural punishment to Titania?", o: ["trick", "torment", "ignore", "banish"], a: 1, e: "Oberon vows: 'Till I torment thee for this injury' to break Titania's stance of defiance." },
+            { q: "The commanding imperative statement 'pursue me not' is forcefully spoken by whom?", o: ["Hermia", "Demetrius", "Lysander", "Puck"], a: 1, e: "Demetrius speaks this to Helena, asserting his high social status and total emotional dominance." },
+            { q: "Which string of violent verbs does Helena use to highlight her total submissive status to power?", o: ["love me, hold me", "chase me, save me", "spurn me, strike me", "help me, guide me"], a: 2, e: "Helena lists 'spurn me, strike me', showing how toxic power structures strip away self-worth." }
+        ];
+
+        const quizState = { idx: 0, score: 0, checked: false };
+
+        function initApp() {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    state.activeView = btn.getAttribute('data-target');
+                    updateViewToggles();
+                });
+            });
+
+            document.getElementById('lit-btn-all').addEventListener('click', () => filterText('all'));
+            document.getElementById('lit-btn-msnd').addEventListener('click', () => filterText('msnd'));
+            document.getElementById('lit-btn-peaceful').addEventListener('click', () => filterText('peaceful'));
+
+            initQuizEngine();
+            renderQuotes();
+        }
+
+        function filterText(tag) {
+            state.litFilter = tag;
+            const buttons = {
+                all: document.getElementById('lit-btn-all'),
+                msnd: document.getElementById('lit-btn-msnd'),
+                peaceful: document.getElementById('lit-btn-peaceful')
+            };
+
+            Object.keys(buttons).forEach(key => {
+                if(key === tag) {
+                    buttons[key].className = "px-4 py-2 bg-white text-blue-900 rounded-lg text-xs font-bold shadow-sm";
+                } else {
+                    buttons[key].className = "px-4 py-2 bg-blue-800 text-blue-100 hover:bg-blue-700 rounded-lg text-xs font-bold";
+                }
+            });
+            renderQuotes();
+        }
+
+        function updateViewToggles() {
+            document.querySelectorAll('.view-section').forEach(sec => {
+                if (sec.id === state.activeView) {
+                    sec.classList.remove('hidden');
+                } else {
+                    sec.classList.add('hidden');
+                }
+            });
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.getAttribute('data-target') === state.activeView) {
+                    btn.className = "nav-btn bg-blue-800 text-white px-3 py-2 rounded-md text-xs font-bold transition-colors";
+                } else {
+                    btn.className = "nav-btn text-blue-200 hover:bg-blue-800 px-3 py-2 rounded-md text-xs font-bold transition-colors";
+                }
+            });
+        }
+
+        function renderQuotes() {
+            const container = document.getElementById('quotes-render-engine');
+            if(!container) return;
+            container.innerHTML = '';
+
+            const items = literatureQuotes.filter(q => state.litFilter === 'all' || q.tag === state.litFilter);
+
+            items.forEach((q, index) => {
+                const cardWrapper = document.createElement('div');
+                cardWrapper.className = "flip-card";
+                cardWrapper.id = `card-${index}`;
+                
+                cardWrapper.innerHTML = `
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="w-full flex justify-between items-center mb-2">
+                                <span class="text-[10px] font-mono uppercase font-bold text-slate-400">${q.text}</span>
+                                <span class="text-[10px] bg-blue-50 text-blue-900 font-bold px-2 py-0.5 rounded">${q.theme}</span>
+                            </div>
+                            <p class="text-slate-900 font-serif italic font-bold text-sm md:text-base my-auto">"${q.quote}"</p>
+                            <span class="text-xs text-slate-500 block text-right font-medium w-full mt-2">— ${q.speaker}</span>
+                            <span class="text-[9px] text-blue-800 font-bold mt-2 uppercase tracking-wider font-mono">✨ Click to analyze</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <strong class="text-blue-300 block text-left text-[10px] font-mono uppercase tracking-wider mb-2">Verified Analytical Insight:</strong>
+                            <p class="text-xs text-left leading-relaxed font-sans">${q.analysis}</p>
+                            <span class="text-[9px] text-blue-200 mt-auto uppercase tracking-wider font-mono">↩ Click to flip back</span>
+                        </div>
+                    </div>
+                `;
+                
+                cardWrapper.addEventListener('click', function() {
+                    this.classList.toggle('flipped');
+                });
+                
+                container.appendChild(cardWrapper);
+            });
+        }
+
+        function initQuizEngine() {
+            const setup = document.getElementById('quiz-setup-panel');
+            const active = document.getElementById('quiz-active-panel');
+            const results = document.getElementById('quiz-results-panel');
+            const btnStart = document.getElementById('btn-start-quiz');
+            const btnNext = document.getElementById('btn-next-question');
+            const btnReset = document.getElementById('btn-reset-quiz');
+
+            btnStart.addEventListener('click', () => {
+                quizState.idx = 0;
+                quizState.score = 0;
+                setup.classList.add('hidden');
+                active.classList.remove('hidden');
+                loadQuizQuestion();
+            });
+
+            function loadQuizQuestion() {
+                quizState.checked = false;
+                document.getElementById('quiz-feedback-box').classList.add('hidden');
+                btnNext.classList.add('hidden');
+
+                const currentQ = quizPool[quizState.idx];
+                document.getElementById('quiz-question-text').innerText = currentQ.q;
+
+                const box = document.getElementById('quiz-options-box');
+                box.innerHTML = '';
+
+                currentQ.o.forEach((opt, index) => {
+                    const btn = document.createElement('button');
+                    btn.className = "w-full text-left p-3 border border-slate-200 rounded-xl bg-slate-50 text-xs text-slate-800 hover:bg-slate-100 focus:outline-none";
+                    btn.innerText = opt;
+                    btn.addEventListener('click', () => verifySelection(index, btn));
+                    box.appendChild(btn);
+                });
+            }
+
+            function verifySelection(chosen, buttonElement) {
+                if(quizState.checked) return;
+                quizState.checked = true;
+
+                const q = quizPool[quizState.idx];
+                const fb = document.getElementById('quiz-feedback-box');
+                const choices = document.getElementById('quiz-options-box').querySelectorAll('button');
+
+                if (chosen === q.a) {
+                    quizState.score++;
+                    buttonElement.className = "w-full text-left p-3 border border-emerald-500 bg-emerald-50 text-emerald-900 rounded-xl text-xs font-bold focus:outline-none";
+                    fb.innerHTML = `<strong>Correct!</strong> ${q.e}`;
+                    fb.className = "p-4 rounded-xl border bg-emerald-50 border-emerald-200 text-xs text-emerald-950";
+                } else {
+                    buttonElement.className = "w-full text-left p-3 border border-rose-500 bg-rose-50 text-rose-900 rounded-xl text-xs font-bold focus:outline-none";
+                    choices[q.a].className = "w-full text-left p-3 border border-emerald-500 bg-emerald-50 text-emerald-900 rounded-xl text-xs font-bold focus:outline-none";
+                    fb.innerHTML = `<strong>Incorrect.</strong> ${q.e}`;
+                    fb.className = "p-4 rounded-xl border bg-rose-50 border-rose-200 text-xs text-rose-950";
+                }
+
+                fb.classList.remove('hidden');
+                btnNext.classList.remove('hidden');
+                btnNext.innerText = quizState.idx === quizPool.length - 1 ? "End Quiz" : "Next Q →";
+            }
+
+            btnNext.addEventListener('click', () => {
+                if (quizState.idx < quizPool.length - 1) {
+                    quizState.idx++;
+                    loadQuizQuestion();
+                } else {
+                    active.classList.add('hidden');
+                    results.classList.remove('hidden');
+                    document.getElementById('final-score-frame').innerText = `${quizState.score} / ${quizPool.length}`;
+                }
+            });
+
+            btnReset.addEventListener('click', () => {
+                results.classList.add('hidden');
+                setup.classList.remove('hidden');
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
